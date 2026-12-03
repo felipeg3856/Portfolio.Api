@@ -5,26 +5,11 @@
 namespace Portfolio.Api.Migrations
 {
     /// <inheritdoc />
-    public partial class portfolio : Migration
+    public partial class finish : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.CreateTable(
-                name: "Projeto",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Titulo = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Descricao = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    URL = table.Column<string>(type: "nvarchar(max)", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Projeto", x => x.Id);
-                });
-
             migrationBuilder.CreateTable(
                 name: "Turma",
                 columns: table => new
@@ -61,21 +46,47 @@ namespace Portfolio.Api.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "Projeto",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    AlunoId = table.Column<int>(type: "int", nullable: false),
+                    Titulo = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Descricao = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    URL = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Projeto", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Projeto_Aluno_AlunoId",
+                        column: x => x.AlunoId,
+                        principalTable: "Aluno",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
             migrationBuilder.CreateIndex(
                 name: "IX_Aluno_TurmaId",
                 table: "Aluno",
-                column: "TurmaId",
-                unique: true);
+                column: "TurmaId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Projeto_AlunoId",
+                table: "Projeto",
+                column: "AlunoId");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Aluno");
+                name: "Projeto");
 
             migrationBuilder.DropTable(
-                name: "Projeto");
+                name: "Aluno");
 
             migrationBuilder.DropTable(
                 name: "Turma");

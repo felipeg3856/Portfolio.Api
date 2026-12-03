@@ -11,8 +11,8 @@ using Portfolio.Api.Data;
 namespace Portfolio.Api.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261112132959_portfolio")]
-    partial class portfolio
+    [Migration("20261203104351_finish")]
+    partial class finish
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -49,8 +49,7 @@ namespace Portfolio.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TurmaId")
-                        .IsUnique();
+                    b.HasIndex("TurmaId");
 
                     b.ToTable("Aluno");
                 });
@@ -62,6 +61,9 @@ namespace Portfolio.Api.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AlunoId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Descricao")
                         .IsRequired()
@@ -76,6 +78,8 @@ namespace Portfolio.Api.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AlunoId");
 
                     b.ToTable("Projeto");
                 });
@@ -103,16 +107,32 @@ namespace Portfolio.Api.Migrations
 
             modelBuilder.Entity("Portfolio.Api.Models.Aluno", b =>
                 {
-                    b.HasOne("Portfolio.Api.Models.Turma", null)
-                        .WithOne("AlunoId")
-                        .HasForeignKey("Portfolio.Api.Models.Aluno", "TurmaId")
+                    b.HasOne("Portfolio.Api.Models.Turma", "Turma")
+                        .WithMany("Alunos")
+                        .HasForeignKey("TurmaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Turma");
+                });
+
+            modelBuilder.Entity("Portfolio.Api.Models.Projeto", b =>
+                {
+                    b.HasOne("Portfolio.Api.Models.Aluno", null)
+                        .WithMany("Projetos")
+                        .HasForeignKey("AlunoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Portfolio.Api.Models.Aluno", b =>
+                {
+                    b.Navigation("Projetos");
+                });
+
             modelBuilder.Entity("Portfolio.Api.Models.Turma", b =>
                 {
-                    b.Navigation("AlunoId");
+                    b.Navigation("Alunos");
                 });
 #pragma warning restore 612, 618
         }

@@ -59,6 +59,9 @@ namespace Portfolio.Api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("AlunoId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Descricao")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -72,6 +75,8 @@ namespace Portfolio.Api.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AlunoId");
 
                     b.ToTable("Projeto");
                 });
@@ -100,12 +105,31 @@ namespace Portfolio.Api.Migrations
             modelBuilder.Entity("Portfolio.Api.Models.Aluno", b =>
                 {
                     b.HasOne("Portfolio.Api.Models.Turma", "Turma")
-                        .WithMany()
+                        .WithMany("Alunos")
                         .HasForeignKey("TurmaId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Turma");
+                });
+
+            modelBuilder.Entity("Portfolio.Api.Models.Projeto", b =>
+                {
+                    b.HasOne("Portfolio.Api.Models.Aluno", null)
+                        .WithMany("Projetos")
+                        .HasForeignKey("AlunoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Portfolio.Api.Models.Aluno", b =>
+                {
+                    b.Navigation("Projetos");
+                });
+
+            modelBuilder.Entity("Portfolio.Api.Models.Turma", b =>
+                {
+                    b.Navigation("Alunos");
                 });
 #pragma warning restore 612, 618
         }

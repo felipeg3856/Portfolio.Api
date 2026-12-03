@@ -30,11 +30,18 @@ namespace Portfolio.Api.Controllers
             return Ok("Turma adicionada com sucesso");
         }
         [HttpPut]
-        public async Task<IActionResult> UpdateTurma(Turma turma)
+        public async Task<IActionResult>    AlterarTurma(int id, Turma turma)
         {
-            _context.Turma.Update(turma);
+            var turmaAtual = await _context.Turma.FindAsync(id);
+            if (turmaAtual == null)
+            {
+                return NotFound();
+            }
+            turmaAtual.NomeTurma = turma.NomeTurma;
+            turmaAtual.Professor = turma.Professor;
             await _context.SaveChangesAsync();
-            return Ok("Turma atualizada com sucesso");
+
+            return Ok("turma alterarda com sucesso");
         }
         [HttpDelete]
         public async Task<IActionResult> DeleteTurma(int id)
