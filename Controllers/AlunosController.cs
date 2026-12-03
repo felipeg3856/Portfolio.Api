@@ -5,13 +5,13 @@ using Microsoft.EntityFrameworkCore;
 using Portfolio.Api.Data;
 using Portfolio.Api.Models;
 
-namespace Portfolio.Api.Controllers
+namespace Portfolio.Api.Data
 {
-    [Route("api/[controller]")]
+    public class AppDbContext : DbContext   
     [ApiController]
     public class AlunosController : ControllerBase
     {
-        public readonly AppDbContext _context;
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         public AlunosController(AppDbContext context)
         {
             _context = context;
@@ -22,31 +22,11 @@ namespace Portfolio.Api.Controllers
             return await _context.Aluno.ToListAsync();
         }
 
-        [HttpPost]
-        public async Task<IActionResult> AddAluno(Aluno aluno)
-        {
-            _context.Aluno.Add(aluno);
-            await _context.SaveChangesAsync();
-            return Ok("Aluno cadastrado com sucesso");
-        }
-        [HttpPut]
-        public async Task<IActionResult> UpdateAluno(Aluno aluno)
-        {
-            _context.Aluno.Update(aluno);
-            await _context.SaveChangesAsync();
-            return Ok("Aluno atualizado com sucesso");
-        }
-        [HttpDelete]
-        public async Task<IActionResult> DeleteAluno(int id)
-        {
-            var aluno = await _context.Aluno.FindAsync(id);
-            if (aluno == null)
-            {
-                return NotFound();
-            }
-            _context.Aluno.Remove(aluno);
-            await _context.SaveChangesAsync();
-            return Ok("Aluno deletado com sucesso");
-        }
+
+
+        public DbSet<Aluno> Alunos { get; set; }
+        public DbSet<Turma> Turmas { get; set; }
+        public DbSet<Projeto> Projetos { get; set; }
+
     }
 }
