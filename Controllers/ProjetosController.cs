@@ -29,11 +29,18 @@ namespace Portfolio.Api.Controllers
             return Ok("Projeto adicionado com sucesso");
         }
         [HttpPut]
-        public async Task<IActionResult> UpdateProjeto(Projeto projeto)
+        public async Task<IActionResult> AlterarProjeto(int id, Projeto projeto)
         {
-            _context.Projeto.Update(projeto);
+            var projetoAtual = await _context.Projeto.FindAsync(id);
+            if (projetoAtual == null)
+            {
+                return NotFound();
+            }
+            projetoAtual.Titulo = projeto.Titulo;
+            projetoAtual.Descricao = projeto.Descricao;
             await _context.SaveChangesAsync();
-            return Ok("Projeto atualizado com sucesso");
+
+            return Ok("projeto alterado com sucesso");
         }
         [HttpDelete]
         public async Task<IActionResult> DeleteProjeto(int id)

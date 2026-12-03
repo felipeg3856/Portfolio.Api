@@ -5,13 +5,13 @@ using Microsoft.EntityFrameworkCore;
 using Portfolio.Api.Data;
 using Portfolio.Api.Models;
 
-namespace Portfolio.Api.Data
+namespace Portfolio.Api.Controllers
 {
-    public class AppDbContext : DbContext   
+    [Route("api/[controller]")]
     [ApiController]
     public class AlunosController : ControllerBase
     {
-        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+        public readonly AppDbContext _context;
         public AlunosController(AppDbContext context)
         {
             _context = context;
@@ -22,11 +22,40 @@ namespace Portfolio.Api.Data
             return await _context.Aluno.ToListAsync();
         }
 
+        [HttpPost]
+        public async Task<IActionResult> AddAluno(Aluno aluno)
+        {
+            _context.Aluno.Add(aluno);
+            await _context.SaveChangesAsync();
+            return Ok("Aluno cadastrado com sucesso");
+        }
+        [HttpPut]
+        public async Task<IActionResult> AlterarAluno(int id, Aluno aluno)
+        {
+            var alunoAtual = await _context.Aluno.FindAsync(id);
+            if (alunoAtual == null)
+            {
+                return NotFound();
+            }
+            alunoAtual.Nome = aluno.Nome;
+            alunoAtual.AreasDExperiencia = aluno.AreasDExperiencia;
+            alunoAtual.TecnologiasConhecidas = aluno.TecnologiasConhecidas;
+            alunoAtual.Habilidades = aluno.Habilidades;
+            await _context.SaveChangesAsync();
 
-
-        public DbSet<Aluno> Alunos { get; set; }
-        public DbSet<Turma> Turmas { get; set; }
-        public DbSet<Projeto> Projetos { get; set; }
-
+            return Ok("aluno alterado com sucesso");
+        }
+        [HttpDelete]
+        public async Task<IActionResult> DeleteAluno(int id)
+        {
+            var aluno = await _context.Aluno.FindAsync(id);
+            if (aluno == null)
+            {
+                return NotFound();
+            }
+            _context.Aluno.Remove(aluno);
+            await _context.SaveChangesAsync();
+            return Ok("Aluno deletado com sucesso");
+        }
     }
 }

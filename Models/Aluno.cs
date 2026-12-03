@@ -6,6 +6,7 @@ namespace Portfolio.Api.Models
     {
         public int Id { get; set; }
         public int TurmaId { get; set; }
+        public string Nome { get; set; }
         public string AreasDExperiencia { get; set; }
         public string TecnologiasConhecidas { get; set; }
         public string Habilidades { get; set; }

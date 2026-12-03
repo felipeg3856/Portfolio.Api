@@ -37,6 +37,10 @@ namespace Portfolio.Api.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("TecnologiasConhecidas")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
